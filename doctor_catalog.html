@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse comprehensive specialist directory with advanced filtering, location-based recommendations, and provider ratings to build your personal healthcare network">
+    <title>Doctor Catalog - Find Your Healthcare Specialist | Neila Medical AI</title>
+    <link rel="stylesheet" href="../css/main.css">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fneilamedi8594back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.14"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-card sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="homepage.html" class="flex items-center space-x-3 group">
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="#2B5F75" opacity="0.1"/>
+                        <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM20 10C25.514 10 30 14.486 30 20C30 25.514 25.514 30 20 30C14.486 30 10 25.514 10 20C10 14.486 14.486 10 20 10Z" fill="#2B5F75"/>
+                        <path d="M20 14C18.895 14 18 14.895 18 16V20C18 20.552 18.448 21 19 21H23C24.105 21 25 20.105 25 19C25 17.895 24.105 17 23 17H21V16C21 14.895 20.105 14 20 14Z" fill="#00A693"/>
+                        <circle cx="20" cy="20" r="2" fill="#4A9BAE"/>
+                    </svg>
+                    <span class="text-2xl font-headline font-bold text-primary">Neila</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Home</a>
+                    <a href="ai_chat_interface.html" class="text-text-secondary hover:text-primary transition-colors duration-300">AI Chat</a>
+                    <a href="doctor_catalog.html" class="text-primary font-medium border-b-2 border-primary">Find Doctors</a>
+                    <a href="personal_dashboard.html" class="text-text-secondary hover:text-primary transition-colors duration-300">Dashboard</a>
+                    <a href="emergency_routing.html" class="text-error hover:text-error-700 font-semibold transition-colors duration-300 flex items-center space-x-1">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Emergency</span>
+                    </a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="authentication_portal.html" class="px-4 py-2 text-primary font-medium hover:text-primary-700 transition-colors duration-300">Sign In</a>
+                    <a href="authentication_portal.html" class="btn-primary px-6 py-2 rounded-lg font-cta font-semibold focus-visible-ring">Get Started</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-text-primary hover:text-primary transition-colors duration-300 focus-visible-ring rounded-lg" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+                <a href="homepage.html" class="block px-4 py-2 text-text-secondary hover:bg-surface rounded-lg transition-colors duration-300">Home</a>
+                <a href="ai_chat_interface.html" class="block px-4 py-2 text-text-secondary hover:bg-surface rounded-lg transition-colors duration-300">AI Chat</a>
+                <a href="doctor_catalog.html" class="block px-4 py-2 text-primary font-medium bg-primary-50 rounded-lg">Find Doctors</a>
+                <a href="personal_dashboard.html" class="block px-4 py-2 text-text-secondary hover:bg-surface rounded-lg transition-colors duration-300">Dashboard</a>
+                <a href="emergency_routing.html" class="block px-4 py-2 text-error font-semibold hover:bg-error-50 rounded-lg transition-colors duration-300">Emergency Care</a>
+                <div class="pt-3 border-t border-border space-y-2">
+                    <a href="authentication_portal.html" class="block px-4 py-2 text-center text-primary font-medium hover:bg-surface rounded-lg transition-colors duration-300">Sign In</a>
+                    <a href="authentication_portal.html" class="block px-4 py-2 text-center btn-primary rounded-lg font-cta font-semibold">Get Started</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Search -->
+    <section class="bg-gradient-to-br from-primary-50 via-white to-secondary-50 py-12 md:py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-8">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-headline font-bold text-text-primary mb-4">
+                    Find Your Healthcare Specialist
+                </h1>
+                <p class="text-lg md:text-xl text-text-secondary mb-8">
+                    Browse our comprehensive directory of verified healthcare professionals and build your personal medical network
+                </p>
+
+                <!-- Search Bar -->
+                <div class="bg-white rounded-xl shadow-card p-4">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 relative">
+                            <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search by name, specialty, or condition..." class="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300" aria-label="Search doctors">
+                        </div>
+                        <button class="btn-primary px-8 py-3 rounded-lg font-cta font-semibold flex items-center justify-center space-x-2 touch-target">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <span>Search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg p-4 text-center shadow-card">
+                    <p class="text-3xl font-bold text-primary mb-1">250+</p>
+                    <p class="text-sm text-text-secondary">Specialists</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 text-center shadow-card">
+                    <p class="text-3xl font-bold text-secondary mb-1">35</p>
+                    <p class="text-sm text-text-secondary">Specialties</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 text-center shadow-card">
+                    <p class="text-3xl font-bold text-accent mb-1">4.8</p>
+                    <p class="text-sm text-text-secondary">Avg Rating</p>
+                </div>
+                <div class="bg-white rounded-lg p-4 text-center shadow-card">
+                    <p class="text-3xl font-bold text-success mb-1">98%</p>
+                    <p class="text-sm text-text-secondary">Verified</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <aside class="lg:w-80 flex-shrink-0">
+                    <div class="bg-surface rounded-xl p-6 sticky top-24">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-headline font-semibold text-text-primary">Filters</h2>
+                            <button id="resetFilters" class="text-sm text-primary hover:text-primary-700 font-medium transition-colors duration-300 flex items-center space-x-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+
+                        <!-- Specialty Filter -->
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-text-primary mb-3 flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                                <span>Specialty</span>
+                            </h3>
+                            <div class="space-y-2 max-h-64 overflow-y-auto">
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="cardiology">
+                                    <span class="text-text-secondary">Cardiology</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(28)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="pediatrics">
+                                    <span class="text-text-secondary">Pediatrics</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(35)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="dermatology">
+                                    <span class="text-text-secondary">Dermatology</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(22)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="orthopedics">
+                                    <span class="text-text-secondary">Orthopedics</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(19)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="neurology">
+                                    <span class="text-text-secondary">Neurology</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(16)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="gastroenterology">
+                                    <span class="text-text-secondary">Gastroenterology</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(14)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="psychiatry">
+                                    <span class="text-text-secondary">Psychiatry</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(21)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="endocrinology">
+                                    <span class="text-text-secondary">Endocrinology</span>
+                                    <span class="ml-auto text-xs text-text-tertiary">(12)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Location Filter -->
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-text-primary mb-3 flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Location</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <input type="text" placeholder="Enter city or zip code" class="w-full px-4 py-2 border border-border rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300" aria-label="Location search">
+                                <div class="flex items-center space-x-2">
+                                    <label class="text-sm text-text-secondary">Distance:</label>
+                                    <select class="flex-1 px-3 py-2 border border-border rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300" aria-label="Distance filter">
+                                        <option value="5">5 miles</option>
+                                        <option value="10" selected>10 miles</option>
+                                        <option value="25">25 miles</option>
+                                        <option value="50">50 miles</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rating Filter -->
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-text-primary mb-3 flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span>Minimum Rating</span>
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary border-border focus:ring-primary" value="4.5">
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-text-secondary">4.5+</span>
+                                        <div class="flex">
+                                            <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary border-border focus:ring-primary" value="4.0" checked>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-text-secondary">4.0+</span>
+                                        <div class="flex">
+                                            <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary border-border focus:ring-primary" value="3.5">
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-text-secondary">3.5+</span>
+                                        <div class="flex">
+                                            <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Availability Filter -->
+                        <div class="mb-6">
+                            <h3 class="font-semibold text-text-primary mb-3 flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Availability</span>
+                            </h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="today">
+                                    <span class="text-text-secondary">Available Today</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="week">
+                                    <span class="text-text-secondary">This Week</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer hover:bg-white p-2 rounded transition-colors duration-300">
+                                    <input type="checkbox" class="w-4 h-4 text-primary border-border rounded focus:ring-primary" value="accepting">
+                                    <span class="text-text-secondary">Accepting New Patients</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- View Toggle -->
+                        <div class="pt-6 border-t border-border">
+                            <h3 class="font-semibold text-text-primary mb-3">View Mode</h3>
+                            <div class="flex space-x-2">
+                                <button id="listViewBtn" class="flex-1 px-4 py-2 bg-primary text-white rounded-lg font-medium transition-colors duration-300 flex items-center justify-center space-x-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                                    </svg>
+                                    <span>List</span>
+                                </button>
+                                <button id="mapViewBtn" class="flex-1 px-4 py-2 bg-surface text-text-secondary rounded-lg font-medium hover:bg-surface-hover transition-colors duration-300 flex items-center justify-center space-x-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                    </svg>
+                                    <span>Map</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Doctor Listings -->
+                <main class="flex-1">
+                    <!-- Results Header -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h2 class="text-2xl font-headline font-bold text-text-primary mb-1">Healthcare Specialists</h2>
+                            <p class="text-text-secondary">Showing <span class="font-semibold text-text-primary">250</span> verified doctors</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <label class="text-sm text-text-secondary">Sort by:</label>
+                            <select class="px-4 py-2 border border-border rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300" aria-label="Sort doctors">
+                                <option value="recommended">Recommended</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="reviews">Most Reviews</option>
+                                <option value="distance">Nearest</option>
+                                <option value="name">Name (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Doctor Cards Grid -->
+                    <div class="space-y-6">
+                        <!-- Doctor Card 1 -->
+                        <article class="bg-white rounded-xl shadow-card card-hover overflow-hidden">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-48 h-64 md:h-auto flex-shrink-0 overflow-hidden">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1a01598f6-1763301590294.png" 
+                                         alt="Dr. Sarah Mitchell, experienced cardiologist in white medical coat with stethoscope, smiling professionally" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                                </div>
+                                <div class="flex-1 p-6">
+                                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                                        <div class="flex-1 mb-4 md:mb-0">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <div>
+                                                    <h3 class="text-2xl font-headline font-semibold text-text-primary mb-1">Dr. Sarah Mitchell</h3>
+                                                    <p class="text-secondary font-medium text-lg mb-2">Cardiologist</p>
+                                                </div>
+                                                <button class="favorite-btn p-2 rounded-full hover:bg-surface transition-colors duration-300 focus-visible-ring" aria-label="Add to favorites">
+                                                    <svg class="w-6 h-6 text-text-tertiary hover:text-error transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-4 mb-3">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                    </svg>
+                                                    <span class="text-text-primary font-semibold">4.9</span>
+                                                    <span class="text-text-tertiary text-sm">(127 reviews)</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1 text-text-secondary">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                    <span class="text-sm">2.3 miles away</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2 mb-3">
+                                                <span class="px-3 py-1 bg-accent-50 text-accent text-sm rounded-full font-medium">15+ years experience</span>
+                                                <span class="px-3 py-1 bg-success-50 text-success text-sm rounded-full font-medium">Accepting new patients</span>
+                                                <span class="px-3 py-1 bg-primary-50 text-primary text-sm rounded-full font-medium">Board Certified</span>
+                                            </div>
+                                            <p class="text-text-secondary leading-relaxed mb-4">
+                                                Specialized in cardiovascular care with expertise in heart disease prevention, hypertension management, and cardiac rehabilitation. Known for patient-centered approach and comprehensive treatment plans.
+                                            </p>
+                                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                                    </svg>
+                                                    <span>Heart & Vascular Center</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                    </svg>
+                                                    <span>Next available: Tomorrow</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <button class="btn-primary px-6 py-3 rounded-lg font-cta font-semibold flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span>Book Appointment</span>
+                                        </button>
+                                        <button class="bg-surface text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:bg-surface-hover transition-colors duration-300 flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                            </svg>
+                                            <span>Get Directions</span>
+                                        </button>
+                                        <button class="bg-white border-2 border-border text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:border-primary hover:text-primary transition-colors duration-300 touch-target">
+                                            View Profile
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Doctor Card 2 -->
+                        <article class="bg-white rounded-xl shadow-card card-hover overflow-hidden">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-48 h-64 md:h-auto flex-shrink-0 overflow-hidden">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c9a573d8-1769076261865.png" 
+                                         alt="Dr. James Chen, pediatric specialist smiling warmly in medical office with child-friendly environment" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                                </div>
+                                <div class="flex-1 p-6">
+                                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                                        <div class="flex-1 mb-4 md:mb-0">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <div>
+                                                    <h3 class="text-2xl font-headline font-semibold text-text-primary mb-1">Dr. James Chen</h3>
+                                                    <p class="text-secondary font-medium text-lg mb-2">Pediatrician</p>
+                                                </div>
+                                                <button class="favorite-btn p-2 rounded-full hover:bg-surface transition-colors duration-300 focus-visible-ring" aria-label="Add to favorites">
+                                                    <svg class="w-6 h-6 text-text-tertiary hover:text-error transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-4 mb-3">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                    </svg>
+                                                    <span class="text-text-primary font-semibold">4.8</span>
+                                                    <span class="text-text-tertiary text-sm">(203 reviews)</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1 text-text-secondary">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                    <span class="text-sm">1.8 miles away</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2 mb-3">
+                                                <span class="px-3 py-1 bg-accent-50 text-accent text-sm rounded-full font-medium">12+ years experience</span>
+                                                <span class="px-3 py-1 bg-success-50 text-success text-sm rounded-full font-medium">Same-day appointments</span>
+                                                <span class="px-3 py-1 bg-primary-50 text-primary text-sm rounded-full font-medium">Board Certified</span>
+                                            </div>
+                                            <p class="text-text-secondary leading-relaxed mb-4">
+                                                Specialized in child development and wellness with focus on preventive care, immunizations, and developmental assessments. Fluent in English and Mandarin, creating comfortable environment for diverse families.
+                                            </p>
+                                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                                    </svg>
+                                                    <span>Children's Health Clinic</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                    </svg>
+                                                    <span>Next available: Today 3:00 PM</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <button class="btn-primary px-6 py-3 rounded-lg font-cta font-semibold flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span>Book Appointment</span>
+                                        </button>
+                                        <button class="bg-surface text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:bg-surface-hover transition-colors duration-300 flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                            </svg>
+                                            <span>Get Directions</span>
+                                        </button>
+                                        <button class="bg-white border-2 border-border text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:border-primary hover:text-primary transition-colors duration-300 touch-target">
+                                            View Profile
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Doctor Card 3 -->
+                        <article class="bg-white rounded-xl shadow-card card-hover overflow-hidden">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-48 h-64 md:h-auto flex-shrink-0 overflow-hidden">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1bf66958a-1763301108179.png" 
+                                         alt="Dr. Emily Rodriguez, dermatology expert in professional medical attire examining patient charts" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                                </div>
+                                <div class="flex-1 p-6">
+                                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                                        <div class="flex-1 mb-4 md:mb-0">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <div>
+                                                    <h3 class="text-2xl font-headline font-semibold text-text-primary mb-1">Dr. Emily Rodriguez</h3>
+                                                    <p class="text-secondary font-medium text-lg mb-2">Dermatologist</p>
+                                                </div>
+                                                <button class="favorite-btn p-2 rounded-full hover:bg-surface transition-colors duration-300 focus-visible-ring" aria-label="Add to favorites">
+                                                    <svg class="w-6 h-6 text-text-tertiary hover:text-error transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-4 mb-3">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                    </svg>
+                                                    <span class="text-text-primary font-semibold">4.9</span>
+                                                    <span class="text-text-tertiary text-sm">(189 reviews)</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1 text-text-secondary">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                    <span class="text-sm">3.1 miles away</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2 mb-3">
+                                                <span class="px-3 py-1 bg-accent-50 text-accent text-sm rounded-full font-medium">10+ years experience</span>
+                                                <span class="px-3 py-1 bg-success-50 text-success text-sm rounded-full font-medium">Accepting new patients</span>
+                                                <span class="px-3 py-1 bg-primary-50 text-primary text-sm rounded-full font-medium">Board Certified</span>
+                                            </div>
+                                            <p class="text-text-secondary leading-relaxed mb-4">
+                                                Expert in skin conditions and cosmetic treatments including acne management, eczema care, and anti-aging procedures. Specializes in medical and cosmetic dermatology with holistic approach to skin health.
+                                            </p>
+                                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                                    </svg>
+                                                    <span>Skin Care Institute</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                    </svg>
+                                                    <span>Next available: Jan 24</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <button class="btn-primary px-6 py-3 rounded-lg font-cta font-semibold flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span>Book Appointment</span>
+                                        </button>
+                                        <button class="bg-surface text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:bg-surface-hover transition-colors duration-300 flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                            </svg>
+                                            <span>Get Directions</span>
+                                        </button>
+                                        <button class="bg-white border-2 border-border text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:border-primary hover:text-primary transition-colors duration-300 touch-target">
+                                            View Profile
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Doctor Card 4 -->
+                        <article class="bg-white rounded-xl shadow-card card-hover overflow-hidden">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="md:w-48 h-64 md:h-auto flex-shrink-0 overflow-hidden">
+                                    <img src="https://img.rocket.new/generatedImages/rocket_gen_img_19ef6d544-1766252982941.png" 
+                                         alt="Dr. Michael Thompson, orthopedic surgeon in medical consultation room with anatomical models" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                                </div>
+                                <div class="flex-1 p-6">
+                                    <div class="flex flex-col md:flex-row justify-between items-start mb-4">
+                                        <div class="flex-1 mb-4 md:mb-0">
+                                            <div class="flex items-start justify-between mb-2">
+                                                <div>
+                                                    <h3 class="text-2xl font-headline font-semibold text-text-primary mb-1">Dr. Michael Thompson</h3>
+                                                    <p class="text-secondary font-medium text-lg mb-2">Orthopedic Surgeon</p>
+                                                </div>
+                                                <button class="favorite-btn p-2 rounded-full hover:bg-surface transition-colors duration-300 focus-visible-ring" aria-label="Add to favorites">
+                                                    <svg class="w-6 h-6 text-text-tertiary hover:text-error transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-4 mb-3">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-5 h-5 text-warning" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                                    </svg>
+                                                    <span class="text-text-primary font-semibold">4.7</span>
+                                                    <span class="text-text-tertiary text-sm">(156 reviews)</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1 text-text-secondary">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                    </svg>
+                                                    <span class="text-sm">4.5 miles away</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2 mb-3">
+                                                <span class="px-3 py-1 bg-accent-50 text-accent text-sm rounded-full font-medium">18+ years experience</span>
+                                                <span class="px-3 py-1 bg-warning-50 text-warning text-sm rounded-full font-medium">Limited availability</span>
+                                                <span class="px-3 py-1 bg-primary-50 text-primary text-sm rounded-full font-medium">Board Certified</span>
+                                            </div>
+                                            <p class="text-text-secondary leading-relaxed mb-4">
+                                                Specialized in sports injuries and joint care with expertise in arthroscopic surgery, joint replacement, and sports medicine. Team physician for local athletic programs with focus on injury prevention.
+                                            </p>
+                                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                                    </svg>
+                                                    <span>Sports Medicine Center</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                    </svg>
+                                                    <span>Next available: Jan 28</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <button class="btn-primary px-6 py-3 rounded-lg font-cta font-semibold flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span>Book Appointment</span>
+                                        </button>
+                                        <button class="bg-surface text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:bg-surface-hover transition-colors duration-300 flex items-center justify-center space-x-2 touch-target">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                            </svg>
+                                            <span>Get Directions</span>
+                                        </button>
+                                        <button class="bg-white border-2 border-border text-text-primary px-6 py-3 rounded-lg font-cta font-semibold hover:border-primary hover:text-primary transition-colors duration-300 touch-target">
+                                            View Profile
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-12 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <p class="text-text-secondary">Showing <span class="font-semibold text-text-primary">1-4</span> of <span class="font-semibold text-text-primary">250</span> doctors</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-4 py-2 border border-border rounded-lg text-text-secondary hover:bg-surface transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled aria-label="Previous page">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg font-medium" aria-label="Page 1" aria-current="page">1</button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-text-secondary hover:bg-surface transition-colors duration-300" aria-label="Page 2">2</button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-text-secondary hover:bg-surface transition-colors duration-300" aria-label="Page 3">3</button>
+                            <span class="px-2 text-text-tertiary">...</span>
+                            <button class="px-4 py-2 border border-border rounded-lg text-text-secondary hover:bg-surface transition-colors duration-300" aria-label="Page 63">63</button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-text-secondary hover:bg-surface transition-colors duration-300" aria-label="Next page">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Tool CTA -->
+    <section class="py-12 bg-gradient-to-br from-primary-50 via-white to-secondary-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-card p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0">
+                        <div class="w-24 h-24 bg-accent-50 rounded-2xl flex items-center justify-center">
+                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 class="text-2xl md:text-3xl font-headline font-bold text-text-primary mb-3">
+                            Compare Multiple Doctors
+                        </h2>
+                        <p class="text-lg text-text-secondary mb-6">
+                            Select up to 3 doctors to compare their specialties, ratings, availability, and locations side-by-side to make the best choice for your healthcare needs.
+                        </p>
+                        <button class="btn-accent px-8 py-3 rounded-lg font-cta font-semibold inline-flex items-center space-x-2 touch-target">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            <span>Start Comparing</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="white" opacity="0.1"/>
+                            <path d="M20 8C13.373 8 8 13.373 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8ZM20 10C25.514 10 30 14.486 30 20C30 25.514 25.514 30 20 30C14.486 30 10 25.514 10 20C10 14.486 14.486 10 20 10Z" fill="white"/>
+                            <path d="M20 14C18.895 14 18 14.895 18 16V20C18 20.552 18.448 21 19 21H23C24.105 21 25 20.105 25 19C25 17.895 24.105 17 23 17H21V16C21 14.895 20.105 14 20 14Z" fill="#00A693"/>
+                            <circle cx="20" cy="20" r="2" fill="#4A9BAE"/>
+                        </svg>
+                        <span class="text-2xl font-headline font-bold">Neila</span>
+                    </div>
+                    <p class="text-primary-200 leading-relaxed">Your intelligent healthcare companion for better medical decisions.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-headline font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="ai_chat_interface.html" class="text-primary-200 hover:text-white transition-colors duration-300">AI Chat</a></li>
+                        <li><a href="doctor_catalog.html" class="text-primary-200 hover:text-white transition-colors duration-300">Find Doctors</a></li>
+                        <li><a href="personal_dashboard.html" class="text-primary-200 hover:text-white transition-colors duration-300">Dashboard</a></li>
+                        <li><a href="emergency_routing.html" class="text-primary-200 hover:text-white transition-colors duration-300">Emergency Care</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="font-headline font-semibold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300">About Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300">How It Works</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-headline font-semibold text-lg mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2 text-primary-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>support@neila.health</span>
+                        </li>
+                        <li class="flex items-center space-x-2 text-primary-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>1-800-NEILA-AI</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-primary-200 text-sm mb-4 md:mb-0">© 2026 Neila Medical AI. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300" aria-label="Twitter">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="text-primary-200 hover:text-white transition-colors duration-300" aria-label="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // View Toggle (List/Map)
+        const listViewBtn = document.getElementById('listViewBtn');
+        const mapViewBtn = document.getElementById('mapViewBtn');
+
+        listViewBtn.addEventListener('click', function() {
+            this.classList.add('bg-primary', 'text-white');
+            this.classList.remove('bg-surface', 'text-text-secondary');
+            mapViewBtn.classList.remove('bg-primary', 'text-white');
+            mapViewBtn.classList.add('bg-surface', 'text-text-secondary');
+        });
+
+        mapViewBtn.addEventListener('click', function() {
+            this.classList.add('bg-primary', 'text-white');
+            this.classList.remove('bg-surface', 'text-text-secondary');
+            listViewBtn.classList.remove('bg-primary', 'text-white');
+            listViewBtn.classList.add('bg-surface', 'text-text-secondary');
+        });
+
+        // Favorite Button Toggle
+        document.querySelectorAll('.favorite-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const svg = this.querySelector('svg');
+                const currentFill = svg.getAttribute('fill');
+                
+                if (currentFill === 'none') {
+                    svg.setAttribute('fill', 'currentColor');
+                    svg.classList.remove('text-text-tertiary');
+                    svg.classList.add('text-error');
+                } else {
+                    svg.setAttribute('fill', 'none');
+                    svg.classList.remove('text-error');
+                    svg.classList.add('text-text-tertiary');
+                }
+            });
+        });
+
+        // Reset Filters
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            // Reset all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset radio buttons to default
+            document.querySelectorAll('input[type="radio"][value="4.0"]').forEach(radio => {
+                radio.checked = true;
+            });
+            
+            // Reset location input
+            document.querySelector('input[type="text"][placeholder="Enter city or zip code"]').value = '';
+            
+            // Reset distance select
+            document.querySelector('select[aria-label="Distance filter"]').value = '10';
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            // In a real application, this would filter the doctor cards
+            console.log('Searching for:', searchTerm);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

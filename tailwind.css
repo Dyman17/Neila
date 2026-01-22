@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors - Medical Authority */
+    --color-primary: #2B5F75; /* teal-800 */
+    --color-primary-50: #EBF3F6;
+    --color-primary-100: #D7E7ED;
+    --color-primary-200: #AFCFDB;
+    --color-primary-300: #87B7C9;
+    --color-primary-400: #5F9FB7;
+    --color-primary-500: #3787A5;
+    --color-primary-600: #2B5F75; /* Primary */
+    --color-primary-700: #234D5E;
+    --color-primary-800: #1C3B47;
+    --color-primary-900: #142930;
+
+    /* Secondary Colors - Supporting Trust */
+    --color-secondary: #4A9BAE; /* cyan-600 */
+    --color-secondary-50: #EDF7FA;
+    --color-secondary-100: #DBEFF5;
+    --color-secondary-200: #B7DFEB;
+    --color-secondary-300: #93CFE1;
+    --color-secondary-400: #6FBFD7;
+    --color-secondary-500: #4BAFCD;
+    --color-secondary-600: #4A9BAE; /* Secondary */
+    --color-secondary-700: #3A7C8B;
+    --color-secondary-800: #2B5D68;
+    --color-secondary-900: #1D3E45;
+
+    /* Accent Colors - Success & Guidance */
+    --color-accent: #00A693; /* teal-500 */
+    --color-accent-50: #E6F7F5;
+    --color-accent-100: #CCEFEB;
+    --color-accent-200: #99DFD7;
+    --color-accent-300: #66CFC3;
+    --color-accent-400: #33BFAF;
+    --color-accent-500: #00A693; /* Accent */
+    --color-accent-600: #008576;
+    --color-accent-700: #006459;
+    --color-accent-800: #00433C;
+    --color-accent-900: #00221F;
+
+    /* Background Colors - Clinical Canvas */
+    --color-background: #FAFBFC; /* slate-50 */
+    --color-surface: #F1F4F6; /* slate-100 */
+    --color-surface-hover: #E8ECEF;
+    --color-surface-active: #DFE4E8;
+
+    /* Text Colors - Medical Precision */
+    --color-text-primary: #1A2B33; /* slate-900 */
+    --color-text-secondary: #5A6B73; /* slate-600 */
+    --color-text-tertiary: #8A9BA3; /* slate-400 */
+    --color-text-disabled: #B0BEC5; /* slate-300 */
+
+    /* Semantic Colors - Health States */
+    --color-success: #00B894; /* emerald-500 */
+    --color-success-50: #E6F9F4;
+    --color-success-100: #CCF3E9;
+    --color-success-500: #00B894; /* Success */
+    --color-success-700: #008C72;
+
+    --color-warning: #E17055; /* orange-500 */
+    --color-warning-50: #FCF0ED;
+    --color-warning-100: #F9E1DB;
+    --color-warning-500: #E17055; /* Warning */
+    --color-warning-700: #C85A42;
+
+    --color-error: #D63031; /* red-600 */
+    --color-error-50: #FBEAEA;
+    --color-error-100: #F7D5D5;
+    --color-error-500: #E74C3C;
+    --color-error-600: #D63031; /* Error */
+    --color-error-700: #B02A2B;
+
+    /* Shadows - Subtle Depth */
+    --shadow-card: 0 2px 8px rgba(43, 95, 117, 0.08);
+    --shadow-card-hover: 0 4px 12px rgba(43, 95, 117, 0.12);
+    --shadow-modal: 0 4px 16px rgba(43, 95, 117, 0.12);
+    --shadow-emergency: 0 6px 24px rgba(214, 48, 49, 0.16);
+
+    /* Border Colors */
+    --border-default: rgba(43, 95, 117, 0.2);
+    --border-active: rgba(43, 95, 117, 1);
+    --border-error: rgba(214, 48, 49, 0.5);
+
+    /* Transitions */
+    --transition-default: 300ms ease-out;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+
+  button {
+    @apply font-cta;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* Chat Bubble Animations */
+  .chat-bubble-enter {
+    animation: chatBubbleSlide 300ms ease-out;
+  }
+
+  @keyframes chatBubbleSlide {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Map Pin Drop Animation */
+  .map-pin-drop {
+    animation: pinDrop 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pinDrop {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.8);
+    }
+    50% {
+      transform: translateY(5px) scale(1.1);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Urgency Level Transitions */
+  .urgency-transition {
+    transition: all var(--transition-default);
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-surface rounded-lg shadow-card;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover transition-shadow duration-300;
+  }
+
+  /* Emergency Alert */
+  .emergency-alert {
+    @apply bg-error-50 border-2 border-error shadow-emergency;
+  }
+
+  /* Form Input Styles */
+.input-default  {
+    @apply border focus:border-border-active focus:ring-2 focus:ring-primary/20 transition-all duration-300;
+  }
+
+  .input-error {
+    @apply border-border-error focus:border-error focus:ring-2 focus:ring-error/20;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-700 active:bg-primary-800 transition-colors duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary-700 active:bg-secondary-800 transition-colors duration-300;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-accent-700 active:bg-accent-800 transition-colors duration-300;
+  }
+.btn-emergency  {
+    @apply bg-error text-white hover:bg-error-700 shadow-emergency transition-all duration-300;
+  }
+
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* Accessibility Utilities */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  /* Touch Target Utilities for Elderly Users */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Progressive Disclosure */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
+  }
+
+  .reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
